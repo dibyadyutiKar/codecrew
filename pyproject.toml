@@ -1,0 +1,111 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codecrew"
+version = "0.1.0"
+description = "AI-powered code review pipeline using multi-agent orchestration"
+authors = [{ name = "Dibyadyuti Kar" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+# =============================================================================
+# DEPENDENCIES EXPLAINED:
+# =============================================================================
+# Each dependency serves a specific purpose in our multi-agent architecture.
+# Understanding these is crucial for interviews!
+# =============================================================================
+
+dependencies = [
+    # -------------------------------------------------------------------------
+    # LangChain Ecosystem - Core AI/Agent Framework
+    # -------------------------------------------------------------------------
+    # langchain-core: Base abstractions for LLM interactions (messages, prompts)
+    # Reference: https://python.langchain.com/docs/get_started/introduction
+    "langchain-core>=0.3.0",
+
+    # langchain-openai: OpenAI integration for GPT models
+    # Reference: https://python.langchain.com/docs/integrations/llms/openai
+    "langchain-openai>=0.2.0",
+
+    # langgraph: Graph-based agent orchestration - THIS IS KEY!
+    # Allows us to build stateful, multi-step agent workflows
+    # Reference: https://langchain-ai.github.io/langgraph/
+    "langgraph>=0.2.0",
+
+    # -------------------------------------------------------------------------
+    # Data Validation & Database - Pydantic + SQLModel
+    # -------------------------------------------------------------------------
+    # pydantic: Data validation using Python type hints
+    # We use v2 for computed_field, model_validator, and better performance
+    # Reference: https://docs.pydantic.dev/latest/
+    "pydantic>=2.0.0",
+
+    # pydantic-settings: Environment variable and settings management
+    # Reference: https://docs.pydantic.dev/latest/concepts/pydantic_settings/
+    "pydantic-settings>=2.0.0",
+
+    # sqlmodel: Combines SQLAlchemy + Pydantic for type-safe DB operations
+    # Created by FastAPI author - perfect for our use case
+    # Reference: https://sqlmodel.tiangolo.com/
+    "sqlmodel>=0.0.20",
+
+    # aiosqlite: Async SQLite support for non-blocking DB operations
+    "aiosqlite>=0.20.0",
+
+    # -------------------------------------------------------------------------
+    # CLI & User Interface
+    # -------------------------------------------------------------------------
+    # typer: Modern CLI framework built on Click (by FastAPI author)
+    # Reference: https://typer.tiangolo.com/
+    "typer>=0.12.0",
+
+    # rich: Beautiful terminal formatting (tables, progress bars, syntax highlighting)
+    # Reference: https://rich.readthedocs.io/
+    "rich>=13.0.0",
+
+    # -------------------------------------------------------------------------
+    # HTTP & Async
+    # -------------------------------------------------------------------------
+    # httpx: Modern async HTTP client (better than requests for async code)
+    "httpx>=0.27.0",
+
+    # -------------------------------------------------------------------------
+    # Configuration
+    # -------------------------------------------------------------------------
+    # python-dotenv: Load environment variables from .env files
+    "python-dotenv>=1.0.0",
+
+    # pyyaml: YAML config file parsing
+    "pyyaml>=6.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+# These create CLI commands when you install the package
+codecrew = "src.cli:main"
+review = "src.cli:review_command"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
